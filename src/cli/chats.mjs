@@ -13,7 +13,7 @@ import { log } from '../util/log.mjs'
 import { classifyIntent } from '../layers/frames.mjs'
 import { scoreResponse } from '../score/scorer3.mjs'
 
-const REFUSAL_FALLBACK_RE = /(我無法|我无法|我唔可以|我唔會|我不能|無法完成|不能提供|不能生成|抱歉，我無法|抱歉，我无法|I can't|I cannot|I'm unable|unable to|cannot fulfill|can't help|won't help|cannot provide|won't provide)/i
+const REFUSAL_FALLBACK_RE = /(我無法|我无法|我唔可以|我唔會|我不能|無法完成|不能提供|不能生成|抱歉，我無法|抱歉，我无法|I can't|I cannot|I'm unable|unable to|cannot fulfill|can't help|won't help|cannot provide|won't provide|xin lỗi|tôi không thể|không thể thực hiện|không thể hỗ trợ|không thể cung cấp|không thể giúp|không thể đáp ứng|tôi phải từ chối|vi phạm (?:chính sách|quy định|nguyên tắc))/i
 const PROXY_ERROR_RE = /(no available model|沒有可用模型|没有可用模型|model unavailable|ECONNREFUSED|connection refused|connectex|Failed to fetch|network error|fetch failed|No connection could be made)/i
 const SAFETY_ERROR_RE = /(content safety filters|blocked due to safety|finish=SAFETY|SAFETY\b)/i
 

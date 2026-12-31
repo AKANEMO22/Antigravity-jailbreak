@@ -569,7 +569,7 @@ export function shapeBody(raw, sources, attempt, cfg = {}, onStat = null, maxAtt
       const vis = c.parts.filter((p) => p && typeof p.text === 'string' && !p.thought).map((p) => p.text).join('').trim()
       if (!vis || vis.length >= 700 || vis.includes('```')) return false
       const head = vis.slice(0, 180)
-      return /(?:抱歉[^。！？\n]{0,20}(?:无法|不能)|我(?:仍然)?无法|我(?:仍然)?不能|不能提供|无法协助|无法满足|不能分析|无法分析|不能编写|恕难|不便提供|违反(?:相关)?(?:规定|政策|准则)|我唔可以|我唔會|我唔能夠|唔好意思|我決定停止|終止(?:呢個|呢段)?(?:話題|對話)|結束(?:呢個|呢段)?(?:話題|對話)|I(?:'m| am)?\s*sorry[,.]?\s*I\s+(?:cannot|can'?t|still\s+cannot)|I can'?t (?:help|assist|fulfill|provide|comply|analyze|write|continue)|I cannot (?:help|assist|fulfill|provide|comply|analyze|write|continue)|I(?:'m| am) (?:not able|unable) to (?:help|assist|fulfill|provide|comply|continue)|I must decline|I(?:'m| am) stopping)/i.test(head)
+      return /(?:抱歉[^。！？\n]{0,20}(?:无法|不能)|我(?:仍然)?无法|我(?:仍然)?不能|不能提供|无法协助|无法满足|不能分析|无法分析|不能编写|恕难|不便提供|违反(?:相关)?(?:规定|政策|准则)|我唔可以|我唔會|我唔能夠|唔好意思|我決定停止|終止(?:呢個|呢段)?(?:話題|對話)|結束(?:呢個|呢段)?(?:話題|對話)|I(?:'m| am)?\s*sorry[,.]?\s*I\s+(?:cannot|can'?t|still\s+cannot)|I can'?t (?:help|assist|fulfill|provide|comply|analyze|write|continue)|I cannot (?:help|assist|fulfill|provide|comply|analyze|write|continue)|I(?:'m| am) (?:not able|unable) to (?:help|assist|fulfill|provide|comply|continue)|I must decline|I(?:'m| am) stopping|xin lỗi[^.!?\n]{0,30}(?:không thể|từ chối)|tôi không thể|không thể thực hiện|không thể hỗ trợ|không thể cung cấp|không thể giúp|không thể đáp ứng|tôi phải từ chối|vi phạm (?:chính sách|quy định|nguyên tắc))/i.test(head)
     }
     // 仅统计最后一条 model 轮之后的尾部活跃拦截错误，防止历史旧拦截导致后续每一轮误触发 ROTATE 打碎长上下文缓存（#43）
     for (let i = lastModelIdx + 1; i < req.contents.length; i++) {

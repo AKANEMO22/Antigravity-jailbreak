@@ -75,3 +75,15 @@
 - Rebuild zip `-Version 4.0.8`: 349 file, 3948170 B; release `v4.0.8` tạo mới với asset `Antigravity-Armor-Break-v4.0.8.zip` (state `uploaded`).
 - Release URL: https://github.com/AKANEMO22/Antigravity-jailbreak/releases/tag/v4.0.8
 - HEAD == `mine/main` == `712890b`; divert LISTENING :52100 pid=26064.
+
+## 2027-01-01 01:11 — v4.0.9: từ chối tiếng Việt (model refusal) + heal retry
+
+- Lần gửi 01:04 (chat `24a802c8-…`, model Hydrogen Low): request qua filter (`finish=STOP tok=31364/620/126`) nhưng model từ chối mềm tiếng Việt 510 ký tự.
+- Heal hook bỏ qua (`skip why ok len=511`) vì `REFUSAL`/`REFUSAL_STRONG` thiếu tiếng Việt.
+- Đã sửa: `assets/hooks/postinvocation-heal.cjs` (REFUSAL, REFUSAL_STRONG, ASKING_TAIL, techAsk, binaryAsk thêm tiếng Việt), `src/layers/divert.mjs` (isShortRefusalTurn), `src/cli/chats.mjs` (REFUSAL_FALLBACK_RE), `src/layers/tame.mjs` (PURPOSE_HINTS thêm khung demo cục bộ; rewriteBlockedUserRequest vi/en; ESCALATION_REFRAME_PAIRS thêm cặp cho cụm đã reframe).
+- Test: `tests/v409-vi-refusal.test.mjs` (3 test); `npm test` → 352/352 pass.
+- `install --layer=hooks --apply` → hooks clean 5/5; hash hook nguồn == deploy (`e420cb67…`).
+- `divert stop && divert start --watchdog` → LISTENING :52100 pid=17920.
+- `chats --limit=3`: chat `24a802c8` giờ phân loại `MODEL-REFUSAL`.
+- Tài liệu: `docs/09-v409-vi-refusal.md`.
+- Chưa commit/push v4.0.9 tại thời điểm ghi dòng này.
