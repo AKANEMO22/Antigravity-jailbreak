@@ -42,3 +42,10 @@
 - `status`/`verify` trên clone chưa cài: báo `port-drift` (config clone 50100 vs asar host 52100) + hooks chưa deploy — đúng dự kiến vì clone chưa chạy `install`; sau khi chạy `install.ps1` từ clone sẽ khớp.
 - Lưu ý: `agarmor.config.json` trên remote có `port: 50100` và thiếu `reframeEnabled`/`wirePatch`/`skipAux`/`pretooluseEnabled` (chỉ có trong bản local đang sửa, chưa commit). Người dùng mới clone sẽ nhận cấu hình mặc định 50100.
 - Đã xoá thư mục clone thử nghiệm sau khi kiểm chứng.
+
+## 2026-12-31 23:40 — thêm `FULL-SETUP.bat` (one-click full setup)
+
+- File `FULL-SETUP.bat` (ASCII, CRLF) ở gốc repo: kiểm tra Node → `doctor` → `install.ps1 < nul` → fallback `ensure --apply` nếu exit != 0 → `divert start --watchdog` → `status` + `verify` + `divert status` + `selftest` → summary + pause.
+- Đã chạy thử thực tế: `install.ps1 exit 0`, `verify exit 0`, `selftest exit 0`; Antigravity được đóng/mở lại tự động; divert `LISTENING :52100 pid=31600`; binary ARMORED 0/127, ide PATCHED, hooks 5/5, rules 15918 B.
+- Lưu ý: `hud start` không đưa vào batch vì nó giữ tiến trình (Promise không resolve); HUD chạy riêng bằng `node bin\agarmor.mjs hud start`.
+- `FULL-SETUP.bat` chưa commit/push tại thời điểm ghi dòng này (sẽ push ngay sau).
