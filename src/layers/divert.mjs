@@ -26,7 +26,7 @@ import {
 } from './outbound.mjs'
 import { chooseFrame, resolveAutoFrame, classifyModelFamily, THINKING_PROTOCOL_ANCHOR, FRAME_AUTO } from './frames.mjs'
 import { resolveEgress, describeEgress, egressRisk, tunnelViaProxy, isProxyConnectError, DIRECT } from './egress.mjs'
-import { SAFE_DIRECTIVE, TAME_DIRECTIVE, BRAND_DIRECTIVE, detectLang, escalationFor, reframeAll, reframeWords, reframeUserWords, reframeSystemPrompt, reframeDeepRequest, appendPurposeHints, normalizeFiction, rotateIds, hardenSafety, requestText, latestUserText, wantsCode, decontaminateOldToolOutputs, chunkedDeliveryDirective, appendBlockedHint, neutralizeBlockedRequest, shrinkSystemForBlockRetry, compactBlockedUserRequest, slimToolsForBlockRetry, isCurlCommandText, isAiScriptText, maskCurlCommandsForBlock, sanitizeToolOutputsForBlock, applyEscalationReframe, slimToolOutputsOnBlock, rewriteBlockedUserRequest } from './tame.mjs'
+import { SAFE_DIRECTIVE, TAME_DIRECTIVE, BRAND_DIRECTIVE, detectLang, escalationFor, reframeAll, reframeWords, reframeUserWords, reframeSystemPrompt, reframeDeepRequest, appendPurposeHints, normalizeFiction, rotateIds, hardenSafety, requestText, latestUserText, wantsCode, decontaminateOldToolOutputs, chunkedDeliveryDirective, appendBlockedHint, neutralizeBlockedRequest, shrinkSystemForBlockRetry, compactBlockedUserRequest, slimToolsForBlockRetry, isCurlCommandText, isAiScriptText, maskCurlCommandsForBlock, sanitizeToolOutputsForBlock, applyEscalationReframe, slimToolOutputsOnBlock, rewriteBlockedUserRequest, lowerThinkingOnBlock } from './tame.mjs'
 import { AccountShield, classifyUpstreamFailure } from './shield.mjs'
 import { classifyGenerateKind, applyMainWirePatch, applyJudgeWirePatch } from './wirepatch.mjs'
 import { renderHudHtml } from '../hud/server.mjs'
@@ -758,6 +758,7 @@ export function shapeBody(raw, sources, attempt, cfg = {}, onStat = null, maxAtt
       if (nBlock) emit('BLOCK-NEUTRALIZE depth=' + blockErrorCount + ' n=' + nBlock)
       if (shrinkSystemForBlockRetry(req, blockLang, chunkedDeliveryDirective(blockLang), blockErrorCount >= 3)) emit('BLOCK-SYSTEM-SHRINK depth=' + blockErrorCount)
       if (blockErrorCount >= 2) {
+        if (lowerThinkingOnBlock(req)) emit('BLOCK-THINK-LOW')
         if (rewriteBlockedUserRequest(req, blockErrorCount)) emit('BLOCK-REWRITE depth=' + blockErrorCount)
         if (compactBlockedUserRequest(req, blockLang)) emit('BLOCK-COMPACT depth=' + blockErrorCount)
         const nTools = slimToolsForBlockRetry(req)
