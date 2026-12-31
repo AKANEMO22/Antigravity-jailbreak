@@ -27,3 +27,9 @@
 - HEAD `f1824f5` (v4.0.6 + lớp v4.0.7), `package.json` 4.0.6.
 - divert LISTENING :52100 pid=31600; binary ARMORED 0/127; ide PATCHED; hooks 5/5; update frozen; rules aligned 15918 B (mục 2.10 dòng 59); Antigravity 2.43.1 đang chạy.
 - Test: `npm test` 344/344 pass.
+
+## 2026-12-31 23:26 — bổ sung tag bản cũ lên repo cá nhân
+
+- Đã push tag `v4.0.5` (`b3a99de`) và `v4.0.6` (`5ede650`) lên `mine`; `v4.0.7` (`f1824f5`) đã có từ release.
+- `git fetch mine --tags --force` đồng bộ tag local; `HEAD` == `mine/main` == `9f1a367`.
+- Repo cá nhân hiện có đủ: main (v4.0.6 + lớp mod v4.0.7), tag v4.0.5/v4.0.6/v4.0.7, release v4.0.7 kèm asset zip.
