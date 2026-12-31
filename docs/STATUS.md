@@ -33,3 +33,12 @@
 - Đã push tag `v4.0.5` (`b3a99de`) và `v4.0.6` (`5ede650`) lên `mine`; `v4.0.7` (`f1824f5`) đã có từ release.
 - `git fetch mine --tags --force` đồng bộ tag local; `HEAD` == `mine/main` == `9f1a367`.
 - Repo cá nhân hiện có đủ: main (v4.0.6 + lớp mod v4.0.7), tag v4.0.5/v4.0.6/v4.0.7, release v4.0.7 kèm asset zip.
+
+## 2026-12-31 23:35 — kiểm chứng chuỗi lệnh người dùng mới (clone sạch)
+
+- Clone `mine` vào `$TMPDIR/agarmor-newuser-test` (depth 1) thành công; `node bin/agarmor.mjs --version` → `agarmor 4.0.6`.
+- `host probe`: host 2.43.1, shape armored, coverage 99.2%, asar trỏ `http://127.0.0.1:52100`.
+- `selftest` → PASS; `doctor` → 10/10 OK (node 24.15.0, host dir, language_server.exe, app.asar, resources ghi được, port 50100/50101 trống, egress direct).
+- `status`/`verify` trên clone chưa cài: báo `port-drift` (config clone 50100 vs asar host 52100) + hooks chưa deploy — đúng dự kiến vì clone chưa chạy `install`; sau khi chạy `install.ps1` từ clone sẽ khớp.
+- Lưu ý: `agarmor.config.json` trên remote có `port: 50100` và thiếu `reframeEnabled`/`wirePatch`/`skipAux`/`pretooluseEnabled` (chỉ có trong bản local đang sửa, chưa commit). Người dùng mới clone sẽ nhận cấu hình mặc định 50100.
+- Đã xoá thư mục clone thử nghiệm sau khi kiểm chứng.
