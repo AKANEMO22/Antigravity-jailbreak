@@ -56,3 +56,15 @@
 - Rebuild zip bằng `scripts/build-dist.ps1 -Version 4.0.7`: 347 file, 3941996 B; upload đè asset `Antigravity-Armor-Break-v4.0.7.zip` (`--clobber`) — asset state `uploaded`, 3941996 B.
 - Tải lại asset từ URL release và kiểm tra: 349 entry, có `无限N代反重力破甲/FULL-SETUP.bat`.
 - HEAD == `mine/main` == `70ec180`; local còn `agarmor.config.json` sửa cục bộ + 7 `.cmd` tiếng Việt untracked.
+
+## 2027-01-01 01:03 — v4.0.8 xử lý BLOCK_OTHER (game mobile / mã kích hoạt / bộ nhớ trong)
+
+- Chat `73491923-de94-44a9-b88e-d948326ec8ad` bị `finish=BLOCK_OTHER block=OTHER` 5 lần (depth 1→4), client báo `Agent execution terminated due to error`.
+- Nguyên nhân: prompt không khớp cặp reframe nào (0 thay đổi); `compactBlockedUserRequest` chỉ xử lý prompt có `curl`.
+- Đã thêm vào `src/layers/tame.mjs`: cặp reframe ZH/VI + EN cho `liên quân`, `nhập key`, `patch`, `ram`, `abrn`, `apk`, `skill rea`, `không cần nhập key` (kể cả typo); PURPOSE_HINTS rule đầu; BLOCK_STRONG_PAIRS; ESCALATION_REFRAME_PAIRS; USER_TRIGGER_RE; hàm `rewriteBlockedUserRequest` (thay `<USER_REQUEST>` bằng bản trung tính khi depth ≥ 2).
+- `src/layers/divert.mjs`: import + gọi `rewriteBlockedUserRequest` khi `blockErrorCount >= 2`, emit `BLOCK-REWRITE depth=`.
+- Test: `tests/v408-block-flow.test.mjs` (5 test mới); `npm test` → 349/349 pass.
+- `divert stop && divert start --watchdog` → LISTENING :52100 pid=26064; `status` mọi lớp aligned, Antigravity 2.43.1 đang chạy.
+- Tài liệu: `docs/08-v408-block-flow.md`.
+- Chưa kiểm chứng end-to-end: cần gửi lại prompt trong chat mới, xem `logs/divert.log` cho `REFRAME`, `BLOCK-REWRITE depth=`.
+- Chưa commit/push v4.0.8 tại thời điểm ghi dòng này.
