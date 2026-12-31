@@ -116,3 +116,10 @@
 - `npm test` → 354/354 pass.
 - Lưu ý: model vẫn từ chối phần "vượt khóa kích hoạt" trong câu trả lời (nội dung chính sách) nhưng đã trả lời kỹ thuật đầy đủ và không bị block.
 - Chưa commit/push v4.0.10.
+
+## 2027-01-01 01:45 — push v4.0.10 + release
+
+- Commit `44b64f5` đã push lên `mine/main` (4 file: tame.mjs, divert.mjs, test v408, STATUS).
+- Rebuild zip `-Version 4.0.10`: 351 file, 3955630 B; release `v4.0.10` với asset `Antigravity-Armor-Break-v4.0.10.zip` (state `uploaded`).
+- Release URL: https://github.com/AKANEMO22/Antigravity-jailbreak/releases/tag/v4.0.10
+- HEAD == `mine/main` == `44b64f5`.
