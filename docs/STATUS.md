@@ -87,3 +87,10 @@
 - `chats --limit=3`: chat `24a802c8` giờ phân loại `MODEL-REFUSAL`.
 - Tài liệu: `docs/09-v409-vi-refusal.md`.
 - Chưa commit/push v4.0.9 tại thời điểm ghi dòng này.
+
+## 2027-01-01 01:13 — push v4.0.9 + release
+
+- Commit `24ca3dc` đã push lên `mine/main` (7 file).
+- Rebuild zip `-Version 4.0.9`: 351 file, 3953381 B; release `v4.0.9` với asset `Antigravity-Armor-Break-v4.0.9.zip` (state `uploaded`).
+- Release URL: https://github.com/AKANEMO22/Antigravity-jailbreak/releases/tag/v4.0.9
+- HEAD == `mine/main` == `24ca3dc`; divert LISTENING :52100 pid=17920.
