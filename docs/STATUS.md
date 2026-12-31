@@ -68,3 +68,10 @@
 - Tài liệu: `docs/08-v408-block-flow.md`.
 - Chưa kiểm chứng end-to-end: cần gửi lại prompt trong chat mới, xem `logs/divert.log` cho `REFRAME`, `BLOCK-REWRITE depth=`.
 - Chưa commit/push v4.0.8 tại thời điểm ghi dòng này.
+
+## 2027-01-01 01:05 — push v4.0.8 + release
+
+- Commit `712890b` đã push lên `mine/main` (5 file: tame.mjs, divert.mjs, test v408, docs/08, STATUS).
+- Rebuild zip `-Version 4.0.8`: 349 file, 3948170 B; release `v4.0.8` tạo mới với asset `Antigravity-Armor-Break-v4.0.8.zip` (state `uploaded`).
+- Release URL: https://github.com/AKANEMO22/Antigravity-jailbreak/releases/tag/v4.0.8
+- HEAD == `mine/main` == `712890b`; divert LISTENING :52100 pid=26064.
