@@ -49,3 +49,10 @@
 - Đã chạy thử thực tế: `install.ps1 exit 0`, `verify exit 0`, `selftest exit 0`; Antigravity được đóng/mở lại tự động; divert `LISTENING :52100 pid=31600`; binary ARMORED 0/127, ide PATCHED, hooks 5/5, rules 15918 B.
 - Lưu ý: `hud start` không đưa vào batch vì nó giữ tiến trình (Promise không resolve); HUD chạy riêng bằng `node bin\agarmor.mjs hud start`.
 - `FULL-SETUP.bat` chưa commit/push tại thời điểm ghi dòng này (sẽ push ngay sau).
+
+## 2026-12-31 23:41 — push `FULL-SETUP.bat` + rebuild release asset
+
+- Commit `70ec180` đã push lên `mine/main`: thêm `FULL-SETUP.bat` (1969 B, ASCII/CRLF) + cập nhật `docs/STATUS.md`.
+- Rebuild zip bằng `scripts/build-dist.ps1 -Version 4.0.7`: 347 file, 3941996 B; upload đè asset `Antigravity-Armor-Break-v4.0.7.zip` (`--clobber`) — asset state `uploaded`, 3941996 B.
+- Tải lại asset từ URL release và kiểm tra: 349 entry, có `无限N代反重力破甲/FULL-SETUP.bat`.
+- HEAD == `mine/main` == `70ec180`; local còn `agarmor.config.json` sửa cục bộ + 7 `.cmd` tiếng Việt untracked.
